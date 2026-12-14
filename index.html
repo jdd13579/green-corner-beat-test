@@ -269,7 +269,7 @@ audio{width:100%}
 .lane:before{content:attr(data-deck);position:absolute;left:10px;top:50%;transform:translateY(-50%);background:var(--lane);border-radius:4px;color:#12251a;font:800 13px/22px var(--mono);width:22px;text-align:center;box-shadow:0 0 0 2px #13291e;pointer-events:none}
 .lane .wave{height:clamp(39px,6vh,68px)}
 #blend{display:grid;justify-items:center;gap:0}
-#centerMix{font:700 11px var(--mono);letter-spacing:.12em;color:#415044;height:24px}
+#centerMix{font:700 8px var(--mono);letter-spacing:.08em;color:#415044;height:24px}
 #centerMix svg{height:13px;width:13px}
 #blend .row{width:100%;gap:8px;justify-content:center}
 #blend b{font:bold 15px var(--mono)}
@@ -448,7 +448,8 @@ audio{width:100%}
   .pitchRail:after { content:''; position:absolute; left:50%; top:6px; bottom:6px; width:7px; height:auto; transform:translateX(-50%); }
   .pitch output { font-size:9px; }
   .bump { display:flex; gap:1px; }
-  .bump button { width:20px; height:22px; font-size:13px; }
+  .pitchRail i { width:40%; height:17px; }
+  .bump button { width:17px; height:20px; padding:0; font-size:11px; }
   .platter { justify-self:center; width:min(100%,38dvh,190px); }
   .transport { display:flex; gap:4px; }
   .transport button, .transport .play, .transport .listen {
@@ -498,7 +499,7 @@ audio{width:100%}
   .fader b { font-size:10px; }
   .fader output { font-size:8px; }
   .rail { min-height:0; }
-  .handle { height:19px; top:calc(100% - 14px - var(--pos)); }
+  .handle { height:19px; top:var(--thumb-top,19px); }
   #vu { display:flex; gap:3px; }
   #vu small { font-size:8px; }
   .meter { min-height:0; height:75%; gap:2px; }
@@ -971,6 +972,10 @@ function level(d,v){
  d.level=clamp(Math.round(v),0,100);
  const rail=by(d,'level');
  rail.style.setProperty('--pos',d.level+'%');
+ const handle=rail.querySelector('.handle');
+ if(handle&&matchMedia('(max-width:1024px) and (max-height:520px) and (orientation:landscape)').matches){
+  handle.style.setProperty('--thumb-top',(19+(rail.clientHeight-38)*(100-d.level)/100)+'px');
+ }
  rail.setAttribute('aria-valuenow',d.level);
  by(d,'gain').textContent=d.level+'%';
  if(d.out)param(d.out.gain,d.level/100,.009)
@@ -1029,8 +1034,8 @@ decks.forEach(d=>{
  const f=by(d,'level');
  const adjust=v=>{level(d,v);eventDJ('level',d)};
  drag(f,e=>{
-  const rect=f.getBoundingClientRect(),h=rect.height-28;
-  if(!e.target.classList.contains('handle'))adjust((rect.bottom-14-e.clientY)*100/h);
+  const rect=f.getBoundingClientRect(),inset=matchMedia('(max-width:1024px) and (max-height:520px) and (orientation:landscape)').matches?19:14,h=rect.height-inset*2;
+  if(!e.target.classList.contains('handle'))adjust((rect.bottom-inset-e.clientY)*100/h);
   return [e.clientY,d.level,h]
  },(e,[y,v,h])=>adjust(v+(y-e.clientY)*100/h));
  f.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();adjust(d.level+(e.key==='ArrowUp'?2:-2))}}
