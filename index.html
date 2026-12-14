@@ -473,20 +473,28 @@ audio{width:100%}
   .mixhead { display:flex; font-size:10px; }
   .mixbottom { display:flex; }
   .mixbottom button { height:22px; font-size:9px; }
-  #equalizer { display:flex; flex:0 0 auto; min-height:0; }
-  .eqcol { display:flex; gap:2px; }
+  #equalizer {
+    display:grid;
+    flex:1 1 auto;
+    min-height:0;
+    min-width:0;
+    grid-template-columns:14% minmax(0,1fr) minmax(0,1fr) 14%;
+    align-items:stretch;
+    gap:3px;
+  }
+  .eqcol { display:flex; width:auto; min-width:0; gap:2px; }
   .knob { width:clamp(25px,7dvh,34px); }
   .cap { inset:4px; }
   .dialwrap small { font-size:8px; margin-top:0; }
   #levels {
     display:flex;
-    flex:1 1 auto;
+    flex:0 0 auto;
     min-height:0;
     gap:3px;
-    padding:4px 0 0;
-    justify-content:space-evenly;
+    padding:0;
+    justify-content:center;
   }
-  .fader { display:flex; width:29%; min-height:0; gap:2px; }
+  .fader { display:flex; width:auto; min-width:0; min-height:0; gap:2px; }
   .fader b { font-size:10px; }
   .fader output { font-size:8px; }
   .rail { min-height:0; }
@@ -763,6 +771,13 @@ function responsive(){
    parent.append($(s+n))
   });
   if(!small.matches||landscape.matches)$('side'+n).prepend($('loops'+n))
+ }
+ if(landscape.matches){
+  $('equalizer').prepend($('fader0'));
+  $('equalizer').append($('fader1'));
+ }else{
+  $('levels').insertBefore($('fader0'),$('bank'));
+  $('levels').insertBefore($('fader1'),$('vu'));
  }
  switchPanel(panel)
 }
