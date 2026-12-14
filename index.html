@@ -440,9 +440,9 @@ audio{width:100%}
   .side { display:flex; width:100%; gap:5px; }
   .side button { height:clamp(23px,6dvh,30px); font-size:10px; }
   .fxbox button { font-size:9px; }
-  .pitch { display:flex; width:100%; gap:3px; }
+  .pitch { display:flex; align-self:stretch; width:100%; min-height:0; gap:3px; }
   .pitch small { font-size:8px; }
-  .pitchRail { display:block; height:70%; min-height:0; flex:none; }
+  .pitchRail { display:block; flex:1 1 auto; width:100%; height:auto; min-height:100px; }
   .pitchRail:before { display:block; }
   .pitchRail i { display:block; }
   .pitchRail:after { content:''; position:absolute; left:50%; top:6px; bottom:6px; width:7px; height:auto; transform:translateX(-50%); }
@@ -490,7 +490,7 @@ audio{width:100%}
   .fader b { font-size:10px; }
   .fader output { font-size:8px; }
   .rail { min-height:0; }
-  .handle { height:19px; }
+  .handle { height:19px; top:calc(100% - 14px - var(--pos)); }
   #vu { display:flex; gap:3px; }
   #vu small { font-size:8px; }
   .meter { min-height:0; height:75%; gap:2px; }
@@ -955,7 +955,7 @@ function flat(){decks.forEach(d=>{d.eq.forEach((v,i)=>setEQ(d,i,0));setFX(d,fals
 function level(d,v){
  d.level=clamp(Math.round(v),0,100);
  const rail=by(d,'level');
- rail.style.setProperty('--pos',(100-d.level)+'%');rail.style.setProperty('--trim',((100-d.level)*.28)+'px');
+ rail.style.setProperty('--pos',d.level+'%');
  rail.setAttribute('aria-valuenow',d.level);
  by(d,'gain').textContent=d.level+'%';
  if(d.out)param(d.out.gain,d.level/100,.009)
