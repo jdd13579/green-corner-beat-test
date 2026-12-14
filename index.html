@@ -430,7 +430,7 @@ audio{width:100%}
   .barline { min-height:0; font-size:9px; padding:1px 4px; }
   .hardware {
      display:grid;
-     grid-template-columns:18% minmax(0,1fr) 17%;
+     grid-template-columns:17% minmax(0,1fr) 16%;
      align-items:center;
      flex:1 1 auto;
      min-height:0;
@@ -438,21 +438,21 @@ audio{width:100%}
      gap:0;
    }
   .side { display:flex; width:100%; gap:5px; }
-  .side button { min-height:clamp(28px,7.5dvh,34px); height:auto; padding:3px 2px; font-size:10px; touch-action:manipulation; }
+  .side button { height:clamp(23px,6dvh,30px); font-size:10px; }
   .fxbox button { font-size:9px; }
   .pitch { display:flex; width:100%; gap:3px; }
   .pitch small { font-size:8px; }
-  .pitchRail { display:block; height:70%; min-height:0; flex:none; min-width:28px; }
+  .pitchRail { display:block; height:70%; min-height:0; flex:none; }
   .pitchRail:before { display:block; }
   .pitchRail i { display:block; }
   .pitchRail:after { content:''; position:absolute; left:50%; top:6px; bottom:6px; width:7px; height:auto; transform:translateX(-50%); }
   .pitch output { font-size:9px; }
   .bump { display:flex; gap:1px; }
-  .bump button { width:clamp(25px,6dvw,32px); height:30px; padding:0; font-size:15px; }
+  .bump button { width:20px; height:22px; font-size:13px; }
   .platter { justify-self:center; width:min(100%,38dvh,190px); }
   .transport { display:flex; gap:4px; }
   .transport button, .transport .play, .transport .listen {
-    height:clamp(30px,8dvh,38px);
+    height:clamp(25px,7dvh,34px);
     min-width:0;
     padding:0 3px;
     font-size:10px;
@@ -472,13 +472,12 @@ audio{width:100%}
   }
   .mixhead { display:flex; font-size:10px; }
   .mixbottom { display:flex; }
-  .mixbottom button { height:26px; min-width:44px; font-size:9px; }
+  .mixbottom button { height:22px; font-size:9px; }
   #equalizer { display:flex; flex:0 0 auto; min-height:0; }
   .eqcol { display:flex; gap:2px; }
-  .knob { width:clamp(29px,8dvh,37px); }
+  .knob { width:clamp(25px,7dvh,34px); }
   .cap { inset:4px; }
-  .dialwrap { min-height:43px; min-width:42px; padding:2px 1px; }
-   .dialwrap small { font-size:8px; margin-top:0; }
+  .dialwrap small { font-size:8px; margin-top:0; }
   #levels {
     display:flex;
     flex:1 1 auto;
@@ -500,7 +499,7 @@ audio{width:100%}
   #bank { display:none; }
 
   footer { flex:0 0 auto; min-height:0; padding:2px 7px; gap:3px; }
-  footer button { height:clamp(27px,7dvh,34px); min-width:34px; padding:0 5px; font-size:10px; }
+  footer button { height:clamp(23px,6.5dvh,30px); padding:0 4px; font-size:10px; }
   footer button svg { width:13px; }
   .signature { display:none; }
 }
