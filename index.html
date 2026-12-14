@@ -950,7 +950,7 @@ function setBpm(d,v){
  if(d.delay)param(d.delay.delayTime,30/d.bpm);
  const pc=(d.bpm/base-1)*100;
  d.dirty=true;by(d,'bpm').textContent=d.bpm.toFixed(1);by(d,'rate').textContent=(pc>0?'+':'')+pc.toFixed(1)+'%';
- by(d,'pitch').dataset.tempo=d.bpm.toFixed(1);const phonePortrait=matchMedia('(max-width:870px) and (orientation:portrait)').matches;by(d,'pitch').firstElementChild.style.top=clamp(50+(phonePortrait?-1:1)*pc*2.27,4,96)+'%';by(d,'pitch').setAttribute('aria-valuenow',pc.toFixed(2))
+ by(d,'pitch').dataset.tempo=d.bpm.toFixed(1);by(d,'pitch').firstElementChild.style.top=clamp(50-pc*2.27,4,96)+'%';by(d,'pitch').setAttribute('aria-valuenow',pc.toFixed(2))
 }
 function sync(d){
  if(lessonLock('sync'))return;
@@ -1098,10 +1098,10 @@ decks.forEach(d=>{
  const rail=by(d,'pitch');
  const pitch=v=>{setBpm(d,v);eventDJ('pitch',d)};
  const phonePortrait=()=>matchMedia('(max-width:870px) and (orientation:portrait)').matches;
- drag(rail,e=>{let q=rail.getBoundingClientRect(),direction=phonePortrait()?1:-1;if(!small.matches&&e.target===rail)pitch(d.track.bpm*(1+direction*((e.clientY-q.top)/q.height-.5)*.44));return [e.clientY,d.bpm,q.height]},
- (e,[y,v,h])=>pitch(v+(e.clientY-y)*(phonePortrait()?1:-1)*(small.matches?.055:(e.shiftKey?.05:.44)*d.track.bpm/h)));
+ drag(rail,e=>{let q=rail.getBoundingClientRect();if(!small.matches&&e.target===rail)pitch(d.track.bpm*(1+(.5-(e.clientY-q.top)/q.height)*.44));return [e.clientY,d.bpm,q.height]},
+ (e,[y,v,h])=>pitch(v+(e.clientY-y)*(small.matches?.055:(e.shiftKey?.05:.44)*d.track.bpm/h)));
  rail.ondblclick=()=>pitch(d.track.bpm);
- rail.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();const up=['ArrowUp','ArrowRight'].includes(e.key);pitch(d.bpm+(up?(phonePortrait()?-.1:.1):(phonePortrait()?.1:-.1)))}};
+ rail.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();pitch(d.bpm+(['ArrowUp','ArrowRight'].includes(e.key)?-.1:.1))}};
  for(let b of ['minus','plus'])by(d,b).onclick=()=>{seek(d,position(d)+(b==='minus'?-1:1)*d.bpm/60*.025);eventDJ('bump',d)};
  let wave=by(d,'wave'),disc=by(d,'disc');
  drag(wave,e=>[e.clientX,position(d),d.playing],(e,a)=>{
