@@ -343,7 +343,7 @@ audio{width:100%}
 /* iPhone landscape: reuse the original large-screen dual-deck structure.
    Only the compact header/lesson and control sizing are adapted to phone height. */
 @media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
-  :root { --bar: clamp(30px, 9dvh, 40px); --pad: 8px; --space: 6px; -webkit-text-size-adjust: 100%; }
+  :root { --bar: clamp(30px, 9dvh, 40px); --pad: 8px; --space: 5px; -webkit-text-size-adjust: 100%; }
   html, body { min-height: 100%; }
   body {
     overflow: hidden;
@@ -401,7 +401,7 @@ audio{width:100%}
   .lane:before { left:4px; width:13px; font-size:9px; line-height:13px; }
   #toast { bottom:max(3px,env(safe-area-inset-bottom)); font-size:11px; padding:4px 8px; }
 
-  /* Same three-column architecture as the desktop layout: deck / mixer / deck. */
+  /* Keep the original desktop three-column station and its control hierarchy. */
   #station {
     flex:1 1 0;
     min-height:0;
@@ -411,8 +411,6 @@ audio{width:100%}
   #A { grid-column:1; grid-row:1; border-right:1px solid #c4c9ba; }
   #mixer { grid-column:2; grid-row:1; }
   #B { grid-column:3; grid-row:1; }
-
-  /* Keep the desktop deck's vertical hardware arrangement. */
   .deck {
     display:flex;
     flex-direction:column;
@@ -425,8 +423,8 @@ audio{width:100%}
   .deckHead .letter { width:21px; height:21px; font-size:13px; }
   .track b { font-size:12px; }
   .track svg { width:10px; }
-  .song small { font-size:9px; margin-top:1px; }
-  .tempo { gap:1px; font-size:12px; }
+  .song small { display:block; font-size:9px; margin-top:1px; }
+  .tempo { flex-direction:column; align-items:flex-end; gap:1px; font-size:12px; }
   .tempo small { font-size:8px; }
   .wave { height:clamp(20px,5dvh,27px); }
   .barline { min-height:0; font-size:9px; padding:1px 4px; }
@@ -437,19 +435,21 @@ audio{width:100%}
     margin:0;
     gap:2%;
     justify-content:space-between;
-    container-type:size;
   }
-  .side { width:17%; gap:5px; }
+  .side { display:flex; width:17%; gap:5px; }
   .side button { height:clamp(23px,6dvh,30px); font-size:10px; }
   .fxbox button { font-size:9px; }
-  .pitch { width:16%; gap:3px; }
+  .pitch { display:flex; width:16%; gap:3px; }
   .pitch small { font-size:8px; }
-  .pitchRail { height:70%; min-height:0; }
+  .pitchRail { display:block; height:70%; min-height:0; flex:none; }
+  .pitchRail:before { display:block; }
+  .pitchRail i { display:block; }
+  .pitchRail:after { content:''; position:absolute; left:50%; top:6px; bottom:6px; width:7px; height:auto; transform:translateX(-50%); }
   .pitch output { font-size:9px; }
-  .bump { gap:1px; }
+  .bump { display:flex; gap:1px; }
   .bump button { width:20px; height:22px; font-size:13px; }
   .platter { width:min(62%,38dvh,190px); }
-  .transport { gap:4px; }
+  .transport { display:flex; gap:4px; }
   .transport button, .transport .play, .transport .listen {
     height:clamp(25px,7dvh,34px);
     min-width:0;
@@ -458,64 +458,44 @@ audio{width:100%}
   }
   .play svg { width:15px; height:15px; }
 
-  /* Reuse the original central mixer, scaled to the phone's center column. */
+  /* Compact the desktop mixer without turning it into the mobile tab layout. */
   #mixer {
     display:flex;
     flex-direction:column;
     min-width:0;
     min-height:0;
     gap:4px;
-    padding:5px 5px;
+    padding:5px;
     overflow:hidden;
     border-inline:1px solid #b7bfaf;
   }
-  .mixhead { font-size:10px; }
+  .mixhead { display:flex; font-size:10px; }
+  .mixbottom { display:flex; }
   .mixbottom button { height:22px; font-size:9px; }
-  #equalizer { flex:0 0 auto; min-height:0; }
-  .eqcol { gap:2px; }
+  #equalizer { display:flex; flex:0 0 auto; min-height:0; }
+  .eqcol { display:flex; gap:2px; }
   .knob { width:clamp(25px,7dvh,34px); }
   .cap { inset:4px; }
   .dialwrap small { font-size:8px; margin-top:0; }
   #levels {
+    display:flex;
     flex:1 1 auto;
     min-height:0;
     gap:3px;
     padding:4px 0 0;
     justify-content:space-evenly;
   }
-  .fader { width:27%; min-height:0; gap:2px; }
+  .fader { display:flex; width:29%; min-height:0; gap:2px; }
   .fader b { font-size:10px; }
   .fader output { font-size:8px; }
   .rail { min-height:0; }
   .handle { height:19px; }
-  #vu { gap:3px; }
+  #vu { display:flex; gap:3px; }
   #vu small { font-size:8px; }
   .meter { min-height:0; height:75%; gap:2px; }
   .led { width:5px; }
   .db { font-size:7px; }
-  #bank { display:flex; flex:1 1 auto; flex-direction:column; min-width:0; min-height:0; }
-  #tabs { display:flex; flex:0 0 auto; gap:1px; padding:1px; }
-  #tabs button { height:22px; padding:0 2px; font-size:9px; }
-  #units { display:flex; flex:1 1 auto; flex-direction:column; min-height:0; gap:2px; padding:2px 0 0; overflow:hidden; }
-  #units .strip { flex:1 1 0; width:100%; height:auto; min-height:0; gap:1px; justify-content:space-around; }
-  #units .strip:before { width:14px; height:14px; font-size:9px; border-radius:4px; }
-  #units .dialwrap { width:22%; min-width:0; height:100%; }
-  #units .dialwrap small { font-size:7px; }
-  #units .knob { width:clamp(19px,5dvh,25px); }
-  #units .cap { inset:3px; }
-  #units .strip>button, #units .pitchRail, #units .bump button {
-    height:clamp(18px,5.2dvh,24px);
-    min-height:0;
-    font-size:9px;
-  }
-  #units .pitchRail { flex:1; }
-  #units .bump button { width:17px; padding:0; }
-  #blend { display:flex; flex:0 0 auto; gap:3px; width:100%; margin:0; }
-  #centerMix { height:22px; padding:0 1px; font-size:7px; letter-spacing:0; gap:1px; }
-  #blend .row { flex:1; gap:2px; min-width:0; }
-  #blend b { font-size:9px; }
-  #crossfader { height:24px; }
-  #crossfader::-webkit-slider-thumb { height:21px; width:16px; }
+  #bank { display:none; }
 
   footer { flex:0 0 auto; min-height:0; padding:2px 7px; gap:3px; }
   footer button { height:clamp(23px,6.5dvh,30px); padding:0 4px; font-size:10px; }
