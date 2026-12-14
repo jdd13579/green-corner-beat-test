@@ -532,6 +532,19 @@ audio{width:100%}
   footer button svg { width:13px; }
   .signature { display:none; }
 }
+
+/* Restore the original compact horizontal Tempo control on phone portrait. */
+@media (max-width:870px) and (orientation:portrait) {
+ .pitch{display:flex;flex-direction:row;align-items:center;justify-content:initial;width:16%;min-width:0;gap:8px;transform:none}
+ .pitch>small{display:none}
+ .pitchRail{flex:1;background:#fbfbef;border:1px solid #afbba7;border-radius:8px;display:grid;place-items:center;height:45px;min-height:0;width:100%}
+ .pitchRail:before{display:none}
+ .pitchRail i{display:none}
+ .pitchRail:after{content:attr(data-tempo);font:bold 16px var(--mono);background:none;box-shadow:none;width:auto;position:static;transform:none}
+ .pitch output{font-size:9px;text-align:initial}
+ .pitch .bump{display:flex;gap:1px}
+ .pitch .bump button{width:clamp(34px,10vw,47px);height:43px;padding:0;font-size:inherit}
+}
 </style>
 </head>
 <body>
