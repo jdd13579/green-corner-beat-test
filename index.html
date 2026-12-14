@@ -340,118 +340,187 @@ audio{width:100%}
  #units .strip{height:49px}
  .knob{width:34px}
 }
-/* Phone landscape keeps both decks beside the tabbed mixer. */
-@media(max-width:1024px) and (max-height:520px) and (orientation:landscape){
- :root{--bar:clamp(29px,9.6dvh,43px);-webkit-text-size-adjust:100%}
- body{padding:env(safe-area-inset-top) max(5px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
- .wrap{width:100%}
- .mast{display:flex;height:var(--bar);padding:0 5px;gap:4px}
- .identity{gap:5px}
- .identity p{font-size:8px;line-height:1;margin-top:2px}
- h1{font-size:16px;letter-spacing:-.7px}
- .logo{width:25px;height:26px}
- nav{padding:2px}
- nav button{font-size:12px;gap:4px;height:calc(var(--bar) - 7px);padding-inline:12px}
- .master button{height:var(--bar);width:31px}
- #help svg{width:19px}
- #volume{height:25px;width:62px}
- main.wrap{border-radius:11px;display:flex;flex-direction:column;
-   min-height:calc(100dvh - var(--bar) - env(safe-area-inset-top) - max(4px,env(safe-area-inset-bottom)))}
- #lesson,.session #lesson{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:3px 9px 5px}
- .copy{display:grid;grid-template-columns:auto 1fr;gap:2px 7px}
- .copy .row{display:contents}
- #catalog{height:22px;padding-inline:5px;font-size:10px}
- #notes{height:24px;width:28px;top:0;right:0}
- #notes svg{width:16px}
- #title{font-size:14px;margin:0 28px 0 0}
- #instruction{font-size:12px;line-height:1.25}
- #exercise,.session #exercise{min-height:0;gap:9px}
- #action,.session #action{flex:none;max-width:none;min-width:0;height:clamp(26px,8.5dvh,36px);padding:0 10px;gap:4px;font-size:13px;border-radius:7px}
- #action svg{width:16px}
- #goal{min-width:100px}
- .targets{gap:4px}.target{width:21px;height:21px;font-size:11px}
- .readout,.session #targets{font-size:14px}
- #feedback{font-size:11px;margin-top:1px;min-height:0;line-height:1.2}
- .session .copy{display:none}
- .session #lesson{grid-template-columns:1fr}
- .session #goal{justify-content:flex-end}
- .lane .wave{height:clamp(17px,6.1dvh,34px)}
- #toast{bottom:max(3px,env(safe-area-inset-bottom));font-size:12px;padding:4px 10px}
- .lane:before{left:5px;width:15px;font-size:10px;line-height:15px}
- #station{flex:1;grid-template-columns:minmax(0,1fr) 40% minmax(0,1fr);grid-template-rows:auto}
- #B{grid-column:3}
- .deck{gap:3px;padding:5px 7px 7px}
- .deckHead{display:flex;gap:5px}
- .deckHead .letter{width:20px;height:20px;font-size:13px}
- .track b{font-size:13px}
- .track svg{width:11px}
- .tempo{gap:2px;font-size:12px}
- .tempo small{font-size:9px}
- .barline{min-height:0;font-size:10px;padding:2px 5px}
- .hardware{flex:1;min-height:50px;margin:3px 0;container-type:size}
- .platter{width:min(90%,100cqh)}
- .transport button,.transport .play,.transport .listen{height:clamp(26px,8.5dvh,40px);font-size:11px}
- .play svg{width:17px;height:17px}
- #mixer{grid-column:2;grid-row:1;display:flex;gap:2px;padding:4px 5px;border:solid #b7bfaf;border-width:0 1px}
- #levels{gap:3px;padding:0;min-height:0}
- .fader{min-height:0;gap:1px;width:14%}
- .fader b{font-size:12px}
- .rail{min-height:65px}
- #bank{display:flex;flex-direction:column}
- #tabs button{font-size:11px;height:clamp(22px,6.6dvh,33px)}
- #units{flex:1;min-height:68px;padding-top:2px;gap:2px;container-type:size}
- #units .strip{height:calc(50% - 1px);gap:2px}
- #units .strip:before{font-size:10px;height:16px}
- #units .dialwrap small{font-size:9px}
- .knob{width:min(20cqw,calc(50cqh - 10px),43px)}
- .cap{inset:4px}
- .strip>button,.pitchRail,.bump button{height:min(45cqh,46px);font-size:12px}
- .pitchRail:after{font-size:13px}
- .pitch output{font-size:10px}
- .bump{gap:2px}.bump button{font-size:16px;width:30px}
- #blend{display:flex;gap:6px;width:100%;margin:0}
- #centerMix{height:30px;padding:0 2px;font-size:9px;letter-spacing:.02em;gap:3px}
- #blend .row{gap:6px;flex:1}
- #blend b{font-size:12px}
- #crossfader{height:31px}
- #crossfader::-webkit-slider-thumb{height:28px}
- footer{min-height:0;padding:0 9px;gap:4px}
- footer button{height:clamp(25px,8dvh,36px);font-size:12px}
- #again{width:auto;font-size:12px;gap:4px}
-}
-
-/* iPhone landscape: retain the full dual-deck layout.
-   This narrow viewport rule leaves portrait and larger screens untouched. */
+/* iPhone landscape: reuse the original large-screen dual-deck structure.
+   Only the compact header/lesson and control sizing are adapted to phone height. */
 @media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  :root { --bar: clamp(30px, 9dvh, 40px); --pad: 8px; --space: 6px; -webkit-text-size-adjust: 100%; }
   html, body { min-height: 100%; }
-  body { overflow: hidden; }
-  .wrap { width: 100%; max-width: none; }
-  main.wrap {
-    height: calc(100dvh - var(--bar) - env(safe-area-inset-top) - max(4px, env(safe-area-inset-bottom)));
-    min-height: 0;
+  body {
     overflow: hidden;
+    padding: env(safe-area-inset-top) max(5px, env(safe-area-inset-right))
+      max(4px, env(safe-area-inset-bottom)) max(5px, env(safe-area-inset-left));
   }
+  .wrap { width: 100%; max-width: none; }
+  .mast { display:flex; height:var(--bar); padding:0 5px; gap:5px; }
+  .identity { gap:5px; }
+  .identity p { font-size:8px; line-height:1; margin-top:2px; }
+  h1 { font-size:16px; letter-spacing:-.7px; }
+  .logo { width:25px; height:26px; }
+  nav { padding:2px; }
+  nav button { height:calc(var(--bar) - 6px); padding-inline:10px; font-size:11px; }
+  .master button { height:var(--bar); width:30px; }
+  #help svg { width:18px; }
+  #volume { height:24px; width:58px; }
+
+  main.wrap {
+    display:flex;
+    flex-direction:column;
+    height:calc(100dvh - var(--bar) - env(safe-area-inset-top) - max(4px,env(safe-area-inset-bottom)));
+    min-height:0;
+    border-radius:10px;
+  }
+  #lesson, .session #lesson {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:6px;
+    padding:3px 8px 4px;
+  }
+  .copy { display:grid; grid-template-columns:auto 1fr; gap:2px 7px; }
+  .copy .row { display:contents; }
+  #catalog { height:20px; padding-inline:5px; font-size:9px; }
+  #notes { height:22px; width:26px; }
+  #notes svg { width:15px; }
+  #title { font-size:13px; margin:0 25px 0 0; }
+  #instruction { font-size:11px; line-height:1.2; }
+  #exercise, .session #exercise { min-height:0; gap:7px; }
+  #action, .session #action {
+    flex:none; min-width:0; height:27px; padding:0 8px;
+    font-size:11px; border-radius:6px;
+  }
+  #action svg { width:14px; }
+  #goal { min-width:84px; }
+  .targets { gap:3px; }
+  .target { width:18px; height:18px; font-size:10px; }
+  .readout, .session #targets { font-size:12px; }
+  #feedback { font-size:10px; margin:0; min-height:0; line-height:1.1; }
+  .session .copy { display:none; }
+  .session #lesson { grid-template-columns:1fr; }
+  .session #goal { justify-content:flex-end; }
+  .lane .wave { height:clamp(15px,4.5dvh,23px); }
+  .lane:before { left:4px; width:13px; font-size:9px; line-height:13px; }
+  #toast { bottom:max(3px,env(safe-area-inset-bottom)); font-size:11px; padding:4px 8px; }
+
+  /* Same three-column architecture as the desktop layout: deck / mixer / deck. */
   #station {
-    flex: 1 1 auto;
-    min-height: 0;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 32%) minmax(0, 1fr);
+    flex:1 1 0;
+    min-height:0;
+    grid-template-columns:minmax(0,1fr) 25% minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);
   }
-  #A, #B, #mixer { min-width: 0; min-height: 0; }
-  #mixer { overflow: hidden; }
-  #levels { flex: 1 1 auto; min-height: 0; }
-  #bank {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
+  #A { grid-column:1; grid-row:1; border-right:1px solid #c4c9ba; }
+  #mixer { grid-column:2; grid-row:1; }
+  #B { grid-column:3; grid-row:1; }
+
+  /* Keep the desktop deck's vertical hardware arrangement. */
+  .deck {
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    min-height:0;
+    gap:clamp(3px,1dvh,6px);
+    padding:5px 6px;
   }
-  #tabs { display: flex; flex: 0 0 auto; }
-  #units { flex: 1 1 auto; min-height: 0; overflow: hidden; }
-  #units .strip { min-height: 0; }
-  .hardware { min-height: 0; }
-  .platter { width: min(86%, 100cqh); }
-  footer { flex: 0 0 auto; }
+  .deckHead { display:flex; gap:5px; min-width:0; }
+  .deckHead .letter { width:21px; height:21px; font-size:13px; }
+  .track b { font-size:12px; }
+  .track svg { width:10px; }
+  .song small { font-size:9px; margin-top:1px; }
+  .tempo { gap:1px; font-size:12px; }
+  .tempo small { font-size:8px; }
+  .wave { height:clamp(20px,5dvh,27px); }
+  .barline { min-height:0; font-size:9px; padding:1px 4px; }
+  .hardware {
+    display:flex;
+    flex:1 1 auto;
+    min-height:0;
+    margin:0;
+    gap:2%;
+    justify-content:space-between;
+    container-type:size;
+  }
+  .side { width:17%; gap:5px; }
+  .side button { height:clamp(23px,6dvh,30px); font-size:10px; }
+  .fxbox button { font-size:9px; }
+  .pitch { width:16%; gap:3px; }
+  .pitch small { font-size:8px; }
+  .pitchRail { height:70%; min-height:0; }
+  .pitch output { font-size:9px; }
+  .bump { gap:1px; }
+  .bump button { width:20px; height:22px; font-size:13px; }
+  .platter { width:min(62%,38dvh,190px); }
+  .transport { gap:4px; }
+  .transport button, .transport .play, .transport .listen {
+    height:clamp(25px,7dvh,34px);
+    min-width:0;
+    padding:0 3px;
+    font-size:10px;
+  }
+  .play svg { width:15px; height:15px; }
+
+  /* Reuse the original central mixer, scaled to the phone's center column. */
+  #mixer {
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    min-height:0;
+    gap:4px;
+    padding:5px 5px;
+    overflow:hidden;
+    border-inline:1px solid #b7bfaf;
+  }
+  .mixhead { font-size:10px; }
+  .mixbottom button { height:22px; font-size:9px; }
+  #equalizer { flex:0 0 auto; min-height:0; }
+  .eqcol { gap:2px; }
+  .knob { width:clamp(25px,7dvh,34px); }
+  .cap { inset:4px; }
+  .dialwrap small { font-size:8px; margin-top:0; }
+  #levels {
+    flex:1 1 auto;
+    min-height:0;
+    gap:3px;
+    padding:4px 0 0;
+    justify-content:space-evenly;
+  }
+  .fader { width:27%; min-height:0; gap:2px; }
+  .fader b { font-size:10px; }
+  .fader output { font-size:8px; }
+  .rail { min-height:0; }
+  .handle { height:19px; }
+  #vu { gap:3px; }
+  #vu small { font-size:8px; }
+  .meter { min-height:0; height:75%; gap:2px; }
+  .led { width:5px; }
+  .db { font-size:7px; }
+  #bank { display:flex; flex:1 1 auto; flex-direction:column; min-width:0; min-height:0; }
+  #tabs { display:flex; flex:0 0 auto; gap:1px; padding:1px; }
+  #tabs button { height:22px; padding:0 2px; font-size:9px; }
+  #units { display:flex; flex:1 1 auto; flex-direction:column; min-height:0; gap:2px; padding:2px 0 0; overflow:hidden; }
+  #units .strip { flex:1 1 0; width:100%; height:auto; min-height:0; gap:1px; justify-content:space-around; }
+  #units .strip:before { width:14px; height:14px; font-size:9px; border-radius:4px; }
+  #units .dialwrap { width:22%; min-width:0; height:100%; }
+  #units .dialwrap small { font-size:7px; }
+  #units .knob { width:clamp(19px,5dvh,25px); }
+  #units .cap { inset:3px; }
+  #units .strip>button, #units .pitchRail, #units .bump button {
+    height:clamp(18px,5.2dvh,24px);
+    min-height:0;
+    font-size:9px;
+  }
+  #units .pitchRail { flex:1; }
+  #units .bump button { width:17px; padding:0; }
+  #blend { display:flex; flex:0 0 auto; gap:3px; width:100%; margin:0; }
+  #centerMix { height:22px; padding:0 1px; font-size:7px; letter-spacing:0; gap:1px; }
+  #blend .row { flex:1; gap:2px; min-width:0; }
+  #blend b { font-size:9px; }
+  #crossfader { height:24px; }
+  #crossfader::-webkit-slider-thumb { height:21px; width:16px; }
+
+  footer { flex:0 0 auto; min-height:0; padding:2px 7px; gap:3px; }
+  footer button { height:clamp(23px,6.5dvh,30px); padding:0 4px; font-size:10px; }
+  footer button svg { width:13px; }
+  .signature { display:none; }
 }
 </style>
 </head>
