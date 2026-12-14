@@ -420,84 +420,39 @@ audio{width:100%}
  #again{width:auto;font-size:12px;gap:4px}
 }
 
-/* Local test: show every mixer bank at once on phone landscape. */
-@media(max-width:1024px) and (max-height:520px) and (orientation:landscape){
-  #tabs{display:none!important}
-  #bank{display:flex;flex:1;min-width:0;min-height:0}
-  #units{
-    display:grid;
-    grid-template-columns:minmax(0,1fr);
-    grid-template-rows:repeat(8,minmax(0,1fr));
-    gap:1px;
-    flex:1;
-    min-height:0;
-    padding:0;
-    overflow:visible;
+/* iPhone landscape: retain the full dual-deck layout.
+   This narrow viewport rule leaves portrait and larger screens untouched. */
+@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  html, body { min-height: 100%; }
+  body { overflow: hidden; }
+  .wrap { width: 100%; max-width: none; }
+  main.wrap {
+    height: calc(100dvh - var(--bar) - env(safe-area-inset-top) - max(4px, env(safe-area-inset-bottom)));
+    min-height: 0;
+    overflow: hidden;
   }
-  #units .strip{
-    width:100%;
-    min-width:0;
-    height:auto;
-    min-height:0;
-    gap:3px;
-    justify-content:space-between;
-    border-bottom:1px solid #c0c8b9;
+  #station {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 32%) minmax(0, 1fr);
   }
-  #units .strip:before{
-    flex:0 0 15px;
-    width:15px;
-    height:15px;
-    font-size:9px;
-    line-height:15px;
-    border-radius:4px;
+  #A, #B, #mixer { min-width: 0; min-height: 0; }
+  #mixer { overflow: hidden; }
+  #levels { flex: 1 1 auto; min-height: 0; }
+  #bank {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
   }
-  #units .dialwrap{
-    width:19%;
-    min-width:0;
-    height:100%;
-    gap:0;
-  }
-  #units .dialwrap small{
-    font-size:8px;
-    line-height:1;
-    letter-spacing:-.06em;
-    margin-top:0;
-  }
-  #units .knob{width:clamp(20px,4.8dvh,29px)}
-  #units .cap{inset:3px}
-  #units .cap:before{width:2px;left:calc(50% - 1px)}
-  #units .strip>button{
-    flex:1;
-    min-width:0;
-    height:clamp(19px,5.1dvh,27px);
-    padding:0 2px;
-    font-size:9px;
-    border-radius:5px;
-  }
-  #units .pitchRail{
-    flex:1;
-    min-width:0;
-    height:clamp(19px,5.1dvh,27px);
-    min-height:0;
-    border-radius:5px;
-  }
-  #units .pitchRail:after{font-size:10px}
-  #units .pitch output{font-size:8px}
-  #units .bump{gap:2px}
-  #units .bump button{
-    flex:0 0 20px;
-    width:20px;
-    height:clamp(19px,5.1dvh,27px);
-    font-size:12px;
-  }
-  #levels{min-height:0;gap:3px}
-  .fader{width:13%;min-height:0;gap:1px}
-  .fader b{font-size:10px}
-  .fader output{font-size:8px}
-  .rail{min-height:0}
-  .handle{height:19px;width:80%}
+  #tabs { display: flex; flex: 0 0 auto; }
+  #units { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  #units .strip { min-height: 0; }
+  .hardware { min-height: 0; }
+  .platter { width: min(86%, 100cqh); }
+  footer { flex: 0 0 auto; }
 }
-
 </style>
 </head>
 <body>
