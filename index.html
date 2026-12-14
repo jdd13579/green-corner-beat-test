@@ -269,7 +269,7 @@ audio{width:100%}
 .lane:before{content:attr(data-deck);position:absolute;left:10px;top:50%;transform:translateY(-50%);background:var(--lane);border-radius:4px;color:#12251a;font:800 13px/22px var(--mono);width:22px;text-align:center;box-shadow:0 0 0 2px #13291e;pointer-events:none}
 .lane .wave{height:clamp(39px,6vh,68px)}
 #blend{display:grid;justify-items:center;gap:0}
-#centerMix{font:700 8px var(--mono);letter-spacing:.08em;color:#415044;height:24px}
+#centerMix{font:700 6px var(--mono);letter-spacing:.06em;color:#415044;height:24px;transform:translateY(3px)}
 #centerMix svg{height:13px;width:13px}
 #blend .row{width:100%;gap:8px;justify-content:center}
 #blend b{font:bold 15px var(--mono)}
@@ -442,13 +442,13 @@ audio{width:100%}
   .fxbox button { font-size:9px; }
   .pitch { display:flex; align-self:stretch; width:100%; min-height:0; gap:3px; }
   .pitch small { font-size:8px; }
-  .pitchRail { display:block; flex:1 1 auto; width:100%; height:auto; min-height:100px; }
-  .pitchRail:before { display:block; }
+  .pitchRail { display:block; flex:0 1 auto; width:74%; height:auto; min-height:82px; margin-inline:auto; }
+  .pitchRail:before { display:block; inset:6px 20%; }
   .pitchRail i { display:block; }
-  .pitchRail:after { content:''; position:absolute; left:50%; top:6px; bottom:6px; width:7px; height:auto; transform:translateX(-50%); }
+  .pitchRail:after { content:''; position:absolute; left:50%; top:6px; bottom:6px; width:5px; height:auto; transform:translateX(-50%); }
   .pitch output { font-size:9px; }
   .bump { display:flex; gap:1px; }
-  .pitchRail i { width:40%; height:17px; }
+  .pitchRail i { width:30%; height:13px; border-radius:4px; }
   .bump button { width:17px; height:20px; padding:0; font-size:11px; }
   .platter { justify-self:center; width:min(100%,38dvh,190px); }
   .transport { display:flex; gap:4px; }
@@ -479,7 +479,7 @@ audio{width:100%}
     flex:1 1 auto;
     min-height:0;
     min-width:0;
-    grid-template-columns:14% minmax(0,1fr) minmax(0,1fr) 14%;
+    grid-template-columns:13% minmax(0,1fr) 9% minmax(0,1fr) 13%;
     align-items:stretch;
     gap:3px;
   }
@@ -500,9 +500,9 @@ audio{width:100%}
   .fader output { font-size:8px; }
   .rail { min-height:0; }
   .handle { height:19px; top:var(--thumb-top,19px); }
-  #vu { display:flex; gap:3px; }
+  #vu { display:flex; gap:3px; height:100%; min-height:0; justify-content:center; }
   #vu small { font-size:8px; }
-  .meter { min-height:0; height:75%; gap:2px; }
+  .meter { min-height:0; height:100%; gap:2px; align-items:stretch; }
   .led { width:5px; }
   .db { font-size:7px; }
   #bank { display:none; }
@@ -546,7 +546,7 @@ audio{width:100%}
  <div id="equalizer"></div>
  <div id="levels">
   <div id="bank"><div id="tabs"><button data-bank="0">EQ</button><button data-bank="1">FX</button><button data-bank="2">LOOP</button><button data-bank="3">BPM</button></div><div id="units"></div></div>
-  <div id="vu"><div class="meter"><div class="led"><i id="led0"></i></div><div class="db"><span>0</span><span>−3</span><span>−6</span><span>−12</span><span>−24</span><span>∞</span></div><div class="led"><i id="led1"></i></div></div><small>MASTER</small></div>
+  <div id="vu"><div class="meter"><div class="led"><i id="led0"></i></div><div class="db"><span>0</span><span>−3</span><span>−6</span><span>−12</span><span>−24</span><span>∞</span></div><div class="led"><i id="led1"></i></div></div></div>
  </div>
  <div id="blend">
   <button id="centerMix" title="横推回中" aria-label="横推回中">CROSSFADER <i data-i="reset"></i></button>
@@ -776,7 +776,9 @@ function responsive(){
  if(landscape.matches){
   $('equalizer').prepend($('fader0'));
   $('equalizer').append($('fader1'));
+  $('equalizer').insertBefore($('vu'),$('fader1'));
  }else{
+  $('levels').insertBefore($('vu'),null);
   $('levels').insertBefore($('fader0'),$('bank'));
   $('levels').insertBefore($('fader1'),$('vu'));
  }
