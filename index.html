@@ -193,6 +193,16 @@ audio{width:100%}
  .pitchRail:before{display:none}.pitchRail i{display:none}
  .pitchRail:after{content:attr(data-tempo);font:bold 16px var(--mono);background:none;box-shadow:none;width:auto;position:static;transform:none}
  .bump button{height:43px;width:clamp(34px,10vw,47px)}
+ /* Match Tempo to the vertical Deck volume faders on phone landscape. */
+ .pitch{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:13%;min-width:0;gap:3px}
+ .pitch>small{display:block;text-align:center;font:700 8px/1 var(--mono);letter-spacing:.06em;color:#40513c;white-space:nowrap}
+ .pitchRail{flex:1 1 auto;width:100%;height:auto;min-height:64px;position:relative;display:block;background:#fbfbef;border:1px solid #afbba7;border-radius:6px}
+ .pitchRail:before{display:block;inset:6px 10%}
+ .pitchRail:after{left:50%;top:6px;bottom:6px;width:6px;height:auto;position:absolute;transform:translateX(-50%)}
+ .pitchRail i{display:block;width:72%;max-width:40px;height:19px;top:50%}
+ .pitch output{font-size:10px;text-align:center}
+ .pitch .bump{gap:2px}
+ .pitch .bump button{width:100%;height:22px;font-size:13px}
  .pitch output{font-size:11px}
  footer{gap:2px;min-height:44px;padding:2px 5px}
  footer button{padding:0 5px;gap:4px;font-size:12px}footer button svg{width:16px}
@@ -986,10 +996,11 @@ function flat(){decks.forEach(d=>{d.eq.forEach((v,i)=>setEQ(d,i,0));setFX(d,fals
 function level(d,v){
  d.level=clamp(Math.round(v),0,100);
  const rail=by(d,'level');
- rail.style.setProperty('--pos',(100-d.level)+'%');
  const handle=rail.querySelector('.handle');
- if(handle&&matchMedia('(max-width:1024px) and (max-height:520px) and (orientation:landscape)').matches){
-  handle.style.setProperty('--thumb-top',(19+(rail.clientHeight-38)*(100-d.level)/100)+'px');
+ if(handle){
+  const phoneLandscape=matchMedia('(max-width:950px) and (max-height:500px) and (orientation:landscape)').matches;
+  const inset=phoneLandscape?19:14;
+  handle.style.top=(inset+Math.max(0,rail.clientHeight-inset*2)*(100-d.level)/100)+'px';
  }
  rail.setAttribute('aria-valuenow',d.level);
  by(d,'gain').textContent=d.level+'%';
