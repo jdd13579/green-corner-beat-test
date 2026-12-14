@@ -429,17 +429,18 @@ audio{width:100%}
   .wave { height:clamp(20px,5dvh,27px); }
   .barline { min-height:0; font-size:9px; padding:1px 4px; }
   .hardware {
-    display:flex;
-    flex:1 1 auto;
-    min-height:0;
-    margin:0;
-    gap:2%;
-    justify-content:space-between;
-  }
-  .side { display:flex; width:17%; gap:5px; }
+     display:grid;
+     grid-template-columns:17% minmax(0,1fr) 16%;
+     align-items:center;
+     flex:1 1 auto;
+     min-height:0;
+     margin:0;
+     gap:0;
+   }
+  .side { display:flex; width:100%; gap:5px; }
   .side button { height:clamp(23px,6dvh,30px); font-size:10px; }
   .fxbox button { font-size:9px; }
-  .pitch { display:flex; width:16%; gap:3px; }
+  .pitch { display:flex; width:100%; gap:3px; }
   .pitch small { font-size:8px; }
   .pitchRail { display:block; height:70%; min-height:0; flex:none; }
   .pitchRail:before { display:block; }
@@ -448,7 +449,7 @@ audio{width:100%}
   .pitch output { font-size:9px; }
   .bump { display:flex; gap:1px; }
   .bump button { width:20px; height:22px; font-size:13px; }
-  .platter { width:min(62%,38dvh,190px); }
+  .platter { justify-self:center; width:min(100%,38dvh,190px); }
   .transport { display:flex; gap:4px; }
   .transport button, .transport .play, .transport .listen {
     height:clamp(25px,7dvh,34px);
@@ -758,10 +759,10 @@ function switchPanel(n){
 function responsive(){
  for(let n=0;n<2;n++){
   banks.forEach((s,i)=>{
-   let parent=small.matches?$('units'):i===0?$('equalizer'):i===3?$('disc'+n).parentNode:$('side'+n);
+   let parent=small.matches&&!landscape.matches?$('units'):i===0?$('equalizer'):i===3?$('disc'+n).parentNode:$('side'+n);
    parent.append($(s+n))
   });
-  if(!small.matches)$('side'+n).prepend($('loops'+n))
+  if(!small.matches||landscape.matches)$('side'+n).prepend($('loops'+n))
  }
  switchPanel(panel)
 }
