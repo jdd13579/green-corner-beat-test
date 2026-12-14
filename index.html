@@ -197,7 +197,7 @@ audio{width:100%}
  .pitch{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:13%;min-width:0;gap:3px}
  .pitch>small{display:block;text-align:center;font:700 8px/1 var(--mono);letter-spacing:.06em;color:#40513c;white-space:nowrap}
  .pitchRail{flex:1 1 auto;width:100%;height:auto;min-height:64px;position:relative;display:block;background:#fbfbef;border:1px solid #afbba7;border-radius:6px}
- .pitchRail:before{display:block;inset:6px 10%}
+ .pitchRail:before{display:block;inset:14px 5%}
  .pitchRail:after{left:50%;top:6px;bottom:6px;width:6px;height:auto;position:absolute;transform:translateX(-50%)}
  .pitchRail i{display:block;width:72%;max-width:40px;height:19px;top:50%}
  .pitch output{font-size:10px;text-align:center}
@@ -796,7 +796,7 @@ function responsive(){
  if(landscape.matches){
   $('equalizer').prepend($('fader0'));
   $('equalizer').append($('fader1'));
-  $('equalizer').insertBefore($('vu'),$('fader1'));
+  $('equalizer').insertBefore($('vu'),$('equalizer').children[2]);
  }else{
   $('levels').insertBefore($('vu'),null);
   $('levels').insertBefore($('fader0'),$('bank'));
