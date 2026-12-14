@@ -804,14 +804,16 @@ function init(){
   ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
   program=gain(.66);monitor=gain(0);mainGain=gain(+$('volume').value/100);compressor=ctx.createDynamicsCompressor();
   compressor.threshold.value=-6;compressor.knee.value=5;compressor.ratio.value=12;compressor.attack.value=.002;compressor.release.value=.2;
-  const split=ctx.createChannelSplitter(2);program.connect(compressor);compressor.connect(split);
-  for(let n=0;n<2;n++){let a=ctx.createAnalyser();a.fftSize=1024;split.connect(a,n);meters.push({a,v:new Float32Array(1024),peak:0})}
-  compressor.connect(monitor);monitor.gain.value=1;monitor.connect(mainGain);mainGain.connect(ctx.destination);
+  program.connect(compressor);compressor.connect(monitor);monitor.gain.value=1;monitor.connect(mainGain);mainGain.connect(ctx.destination);
   for(const d of decks){
    let eq=['highshelf','peaking','lowshelf','lowpass','highpass'].map((type,i)=>{
     let f=ctx.createBiquadFilter();f.type=type;f.frequency.value=[4200,1050,185,20000,15][i];f.Q.value=i===1?.62:-.5;return f});
    d.filters=eq;for(let i=1;i<eq.length;i++)eq[i-1].connect(eq[i]);
-   d.out=gain(d.level/100);d.cueGain=gain(0);d.mix=gain(blendGain(d));
+   d.out=gain(d.level/100);
+   // Each deck gets its own post-channel-fader meter, before crossfader mixing.
+   const meter=ctx.createAnalyser();meter.fftSize=1024;d.out.connect(meter);
+   meters.push({a:meter,v:new Float32Array(1024),peak:0});
+   d.cueGain=gain(0);d.mix=gain(blendGain(d));
    d.send=gain(0);d.delay=ctx.createDelay(2);d.delay.delayTime.value=30/d.bpm;
    const feedback=gain(.43),lp=ctx.createBiquadFilter();lp.frequency.value=3700;
    eq[4].connect(d.out);eq[4].connect(d.cueGain);d.cueGain.connect(mainGain);
