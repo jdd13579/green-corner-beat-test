@@ -545,6 +545,17 @@ audio{width:100%}
  .pitch .bump{display:flex;gap:1px}
  .pitch .bump button{width:clamp(34px,10vw,47px);height:43px;padding:0;font-size:inherit}
 }
+
+/* First-visit iOS Safari Add to Home Screen hint. */
+#installHint{position:fixed;z-index:10000;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min( calc(100% - 24px), 440px);padding:12px 14px;border:1px solid #b6beac;border-radius:14px;background:#fffdf2;color:#15271a;box-shadow:0 8px 28px #071d0d38;display:flex;align-items:center;gap:11px;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+#installHint[hidden]{display:none!important}
+#installHint .installMark{width:34px;height:34px;flex:none;border-radius:9px;background:#e2f1d9;color:#115d25;display:grid;place-items:center;font-size:22px;font-weight:700}
+#installHint .installCopy{flex:1;min-width:0}
+#installHint .installCopy b{display:block;font-size:14px;margin-bottom:2px}
+#installHint .installCopy span{display:block;color:#526251;font-size:12px}
+#installHint button{height:32px;padding:0 10px;border-radius:8px;background:#118c24;color:#fff;font-size:12px;flex:none}
+@media (max-width:520px) and (orientation:portrait){#installHint{top:max(8px,env(safe-area-inset-top));}}
+
 </style>
 </head>
 <body>
@@ -597,6 +608,12 @@ audio{width:100%}
 </footer>
 </main>
 <dialog id="modal"><div class="modalHead spread"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="content"></div></dialog>
+
+<div id="installHint" hidden role="status" aria-live="polite">
+  <span class="installMark" aria-hidden="true">＋</span>
+  <div class="installCopy"><b>把 GreenCorner Beat 添加到主屏幕</b><span>点击 Safari 的「分享」图标，再选择「添加到主屏幕」。</span></div>
+  <button id="dismissInstallHint" type="button">知道了</button>
+</div>
 <div id="toast" role="status"></div><input type="file" id="local" hidden accept="audio/*,.mp3,.m4a,.wav,.aiff">
 <script>
 (()=> {
@@ -1648,4 +1665,22 @@ Promise.all([prepare(tracks[0]),prepare(tracks[1])]).then(()=>{
 
 })();
 </script>
+
+<script>
+(()=> {
+  const ua=navigator.userAgent;
+  const isIOS=/iPhone|iPad|iPod/.test(ua)||(ua.includes('Macintosh')&&navigator.maxTouchPoints>1);
+  const isSafari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua);
+  const standalone=navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+  if(!isIOS||!isSafari||standalone)return;
+  let dismissed=false;
+  try{dismissed=localStorage.getItem('gc-install-hint-dismissed-v1')==='1'}catch{}
+  if(dismissed)return;
+  const hint=document.getElementById('installHint');
+  const close=()=>{hint.hidden=true;try{localStorage.setItem('gc-install-hint-dismissed-v1','1')}catch{}};
+  document.getElementById('dismissInstallHint').addEventListener('click',close);
+  hint.hidden=false;
+})();
+</script>
+
 </body></html>
