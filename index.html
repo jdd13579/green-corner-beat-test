@@ -49,6 +49,10 @@ nav .active{color:var(--a);background:var(--paper);box-shadow:0 1px 3px #0819062
 .contactCard h3{font-size:17px;line-height:1.35;margin:12px 0 13px;color:#183d22;font-weight:780}
 .contactLine{font-size:14px;line-height:1.65;margin:6px 0;color:#405745;overflow-wrap:anywhere}
 .contactLine b{color:#1d3322;font-weight:700}
+.contactLine{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px}
+.contactValue{overflow-wrap:anywhere;min-width:0}
+.contactCopy{height:27px;padding:0 9px;border:1px solid #b9cbb5;border-radius:7px;background:#edf4e8;color:#245b2d;font-size:12px;font-weight:700;flex:none}
+.contactCopy.copied{background:#d9edcf;border-color:#7fa879;color:#174b22}
 .contactBrand{padding:clamp(20px,3.5vw,34px);border-radius:15px;background:#123f23;color:#f8f6e9;box-shadow:0 5px 0 #0c301a}
 .contactBrandHead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .contactBrandHead h3{font:800 clamp(21px,3vw,29px)/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;margin:0}
@@ -607,7 +611,7 @@ audio{width:100%}
 </symbol></defs></svg>
 <div id="paper"></div>
 <header class="spread wrap mast">
-<div class="identity row"><svg class="logo"><use href="#gc"/></svg><div><h1>GreenCorner Beat</h1><p>Made by Superwari0 &amp; YaoDK <span id="version">v5.3</span></p></div></div>
+<div class="identity row"><svg class="logo"><use href="#gc"/></svg><div><h1>GreenCorner Beat</h1><p>Made by Superwari0 &amp; YaoDK <span id="version">v5.4</span></p></div></div>
 <nav aria-label="模式"><button id="train" class="active"><i data-i="school"></i>课程训练</button><button id="free"><i data-i="mix"></i>自由混音</button><button id="contact"><i data-i="headphone"></i>联系我们</button></nav>
 <div class="row master"><button id="mute" aria-label="静音开关"><i data-i="volume"></i></button><input id="volume" type="range" aria-label="监听音量" value="60" min="0" max="100"><button id="help" aria-label="操作指南"><i data-i="help"></i></button></div>
 </header>
@@ -654,19 +658,19 @@ audio{width:100%}
   <article class="contactCard">
    <div class="contactNo">01 / DJ EDUCATION</div>
    <h3>DJ教学&amp;合作</h3>
-   <p class="contactLine"><b>微信：</b>greencorneryao</p>
+   <p class="contactLine"><b>微信：</b><span class="contactValue">greencorneryao</span><button class="contactCopy" type="button" data-copy="greencorneryao">复制</button></p>
   </article>
   <article class="contactCard">
    <div class="contactNo">02 / DJ VIDEO</div>
    <h3>DJ教学视频分享</h3>
-   <p class="contactLine"><b>抖音：</b>绿角音乐DJ培训</p>
-   <p class="contactLine"><b>小红书：</b>绿角音乐DJ培训</p>
+   <p class="contactLine"><b>抖音：</b><span class="contactValue">绿角音乐DJ培训</span><button class="contactCopy" type="button" data-copy="绿角音乐DJ培训">复制</button></p>
+   <p class="contactLine"><b>小红书：</b><span class="contactValue">绿角音乐DJ培训</span><button class="contactCopy" type="button" data-copy="绿角音乐DJ培训">复制</button></p>
   </article>
   <article class="contactCard">
    <div class="contactNo">03 / RADIO</div>
    <h3>绿角电台 GreenCornerRadio</h3>
-   <p class="contactLine"><b>抖音：</b>绿角电台GreenCornerRadio</p>
-   <p class="contactLine"><b>小红书：</b>绿角电台GreenCornerRadio</p>
+   <p class="contactLine"><b>抖音：</b><span class="contactValue">绿角电台GreenCornerRadio</span><button class="contactCopy" type="button" data-copy="绿角电台GreenCornerRadio">复制</button></p>
+   <p class="contactLine"><b>小红书：</b><span class="contactValue">绿角电台GreenCornerRadio</span><button class="contactCopy" type="button" data-copy="绿角电台GreenCornerRadio">复制</button></p>
   </article>
  </div>
  <section class="contactBrand" aria-label="GreenCorner 品牌介绍">
@@ -1750,4 +1754,39 @@ Promise.all([prepare(tracks[0]),prepare(tracks[1])]).then(()=>{
 })();
 </script>
 
+
+<script>
+(()=>{
+ const panel=document.getElementById('contactPanel');
+ if(!panel)return;
+ panel.addEventListener('click',async event=>{
+  const button=event.target.closest('.contactCopy');
+  if(!button)return;
+  const value=button.dataset.copy||'';
+  if(!value)return;
+  let copied=false;
+  try{
+   if(navigator.clipboard&&window.isSecureContext){
+    await navigator.clipboard.writeText(value);
+    copied=true;
+   }else{
+    const field=document.createElement('textarea');
+    field.value=value;field.setAttribute('readonly','');
+    field.style.position='fixed';field.style.opacity='0';field.style.pointerEvents='none';
+    document.body.appendChild(field);field.select();field.setSelectionRange(0,field.value.length);
+    copied=document.execCommand('copy');field.remove();
+   }
+  }catch{}
+  if(copied){
+   const original=button.textContent;
+   button.textContent='已复制';button.classList.add('copied');
+   button.setAttribute('aria-label','已复制 '+value);
+   window.setTimeout(()=>{button.textContent=original;button.classList.remove('copied');button.removeAttribute('aria-label')},1400);
+  }else{
+   button.textContent='复制失败';
+   window.setTimeout(()=>{button.textContent='复制'},1400);
+  }
+ });
+})();
+</script>
 </body></html>
