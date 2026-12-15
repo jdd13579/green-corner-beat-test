@@ -37,6 +37,29 @@ h1 em{font:bold italic 1.08em/1 Georgia,serif;letter-spacing:-.06em}
 nav{background:#0a6e1f8f;padding:4px;border-radius:50px;gap:1px}
 nav button{font-size:15px;color:var(--paper);padding-inline:21px;border-radius:50px}
 nav .active{color:var(--a);background:var(--paper);box-shadow:0 1px 3px #08190622}
+/* Contact page follows the GreenCorner paper-and-green visual system. */
+#contactPanel{padding:clamp(22px,4vw,54px) clamp(16px,4vw,58px);background:linear-gradient(180deg,#fffdf3,#f2f2e5);color:var(--ink)}
+.contactIntro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:clamp(20px,3vw,34px);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.contactEyebrow{font:700 11px/1.4 var(--mono);letter-spacing:.16em;color:var(--green);text-transform:uppercase}
+.contactIntro h2{font-size:clamp(27px,4vw,42px);line-height:1.08;letter-spacing:-.055em;margin:7px 0 0;font-weight:820}
+.contactMark{font:italic 600 clamp(18px,2.4vw,26px)/1 Georgia,serif;color:#43804b;white-space:nowrap}
+.contactGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:clamp(24px,4vw,42px)}
+.contactCard{min-width:0;padding:19px 18px 20px;border:1px solid #cbd5c3;border-radius:13px;background:#fffef7;box-shadow:0 3px 0 #e0e6d7}
+.contactCard .contactNo{font:700 11px var(--mono);color:#789078;letter-spacing:.1em}
+.contactCard h3{font-size:17px;line-height:1.35;margin:12px 0 13px;color:#183d22;font-weight:780}
+.contactLine{font-size:14px;line-height:1.65;margin:6px 0;color:#405745;overflow-wrap:anywhere}
+.contactLine b{color:#1d3322;font-weight:700}
+.contactBrand{padding:clamp(20px,3.5vw,34px);border-radius:15px;background:#123f23;color:#f8f6e9;box-shadow:0 5px 0 #0c301a}
+.contactBrandHead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.contactBrandHead h3{font:800 clamp(21px,3vw,29px)/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;margin:0}
+.contactBrandHead span{font:italic 16px Georgia,serif;color:#c7d9b9}
+.contactChinese{font-size:clamp(14px,1.5vw,16px);line-height:1.95;letter-spacing:.015em;color:#f4f1df;margin:0 0 21px}
+.contactDivider{height:1px;background:#ffffff30;margin:20px 0}
+.contactEnglish{font:400 clamp(13px,1.35vw,15px)/1.9 "Helvetica Neue",Arial,sans-serif;letter-spacing:.012em;color:#dce7d8;margin:0}
+body.contactMode main>#contactPanel{display:block}
+body.contactMode main>:not(#contactPanel){display:none!important}
+@media(max-width:760px){.contactGrid{grid-template-columns:1fr;gap:10px}.contactCard{padding:16px}.contactIntro{align-items:flex-start;flex-direction:column}.contactMark{font-size:19px}#contactPanel{padding:23px 15px}.contactBrand{padding:20px 17px}}
+
 .master{gap:5px}.master button{width:40px;padding:0}#help{margin-left:16px}#help svg{width:25px;height:25px}
 #volume{appearance:none;width:105px;background:transparent;--pct:60%;height:30px;margin:0}
 #volume::-webkit-slider-runnable-track{background:linear-gradient(90deg,#fffcea var(--pct),#ffffff50 var(--pct));height:5px;border-radius:8px}
@@ -569,8 +592,8 @@ audio{width:100%}
 </symbol></defs></svg>
 <div id="paper"></div>
 <header class="spread wrap mast">
-<div class="identity row"><svg class="logo"><use href="#gc"/></svg><div><h1>GreenCorner Beat</h1><p>Made by Superwari0 &amp; YaoDK <span id="version">v5.0</span></p></div></div>
-<nav aria-label="模式"><button id="train" class="active"><i data-i="school"></i>课程训练</button><button id="free"><i data-i="mix"></i>自由混音</button></nav>
+<div class="identity row"><svg class="logo"><use href="#gc"/></svg><div><h1>GreenCorner Beat</h1><p>Made by Superwari0 &amp; YaoDK <span id="version">v5.1</span></p></div></div>
+<nav aria-label="模式"><button id="train" class="active"><i data-i="school"></i>课程训练</button><button id="free"><i data-i="mix"></i>自由混音</button><button id="contact"><i data-i="headphone"></i>联系我们</button></nav>
 <div class="row master"><button id="mute" aria-label="静音开关"><i data-i="volume"></i></button><input id="volume" type="range" aria-label="监听音量" value="60" min="0" max="100"><button id="help" aria-label="操作指南"><i data-i="help"></i></button></div>
 </header>
 <main class="wrap">
@@ -606,6 +629,38 @@ audio{width:100%}
 <div class="signature"><b>JAZZY HOUSE</b><span>115 — 120 BPM</span></div>
 <button id="again" aria-label="重置"></button><button id="stop" aria-label="全部停止"><i data-i="stop"></i><span>全部停止</span></button>
 </footer>
+
+<section id="contactPanel" hidden aria-label="联系我们">
+ <div class="contactIntro">
+  <div><div class="contactEyebrow">GREEN CORNER · CONTACT</div><h2>联系我们</h2></div>
+  <div class="contactMark">Music · People · City</div>
+ </div>
+ <div class="contactGrid">
+  <article class="contactCard">
+   <div class="contactNo">01 / DJ EDUCATION</div>
+   <h3>DJ教学&amp;合作</h3>
+   <p class="contactLine"><b>微信：</b>greencorneryao</p>
+  </article>
+  <article class="contactCard">
+   <div class="contactNo">02 / DJ VIDEO</div>
+   <h3>DJ教学视频分享</h3>
+   <p class="contactLine"><b>抖音：</b>绿角音乐DJ培训</p>
+   <p class="contactLine"><b>小红书：</b>绿角音乐DJ培训</p>
+  </article>
+  <article class="contactCard">
+   <div class="contactNo">03 / RADIO</div>
+   <h3>绿角电台 GreenCornerRadio</h3>
+   <p class="contactLine"><b>抖音：</b>绿角电台GreenCornerRadio</p>
+   <p class="contactLine"><b>小红书：</b>绿角电台GreenCornerRadio</p>
+  </article>
+ </div>
+ <section class="contactBrand" aria-label="GreenCorner 品牌介绍">
+  <div class="contactBrandHead"><h3>GreenCorner</h3><span>Independent Music Culture</span></div>
+  <p class="contactChinese">GreenCorner 是植根成都的先锋音乐文化品牌，以城市为声场，以声音为叙事，构筑集内容创制、DJ培育、现场呈现于一体的多元音乐生态。<br>绿角音乐以电台节目为载体，以深度音乐人访谈为思想切面，以专业DJ教学构建人才梯队，以经纪体系赋能独立创作者，以线下活动策划落地城市听觉现场。<br>不迎合、不设限，用高审美搭建声音与城市的连接，让每一份独立表达，都拥有属于自己的发声角落。</p>
+  <div class="contactDivider"></div>
+  <p class="contactEnglish">Using the city as its soundscape and sound as its narrative, it builds a multifaceted music ecosystem integrating content production, DJ cultivation, and live showcases.<br>GreenCorner Music leverages radio programs as its medium and in-depth artist interviews as intellectual perspectives. It establishes a talent pipeline through professional DJ training, empowers independent creators via its artist management system, and brings urban auditory experiences to life through curated offline events.<br>Uncompromising and boundless, it uses elevated aesthetics to bridge sound and the city, ensuring every independent expression finds its own corner to resonate.</p>
+ </section>
+</section>
 </main>
 <dialog id="modal"><div class="modalHead spread"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="content"></div></dialog>
 
@@ -1627,7 +1682,7 @@ $('rec').onclick=()=>{
  compressor.connect(processor);processor.connect(ctx.destination);$('rec').className='live';$('take').hidden=true;say('正在录制主混音，最长 5 分钟。再点一次结束。')
 };
 $('take').onclick=()=>{halt();showRecord()};
-$('catalog').onclick=()=>free?library():catalog();$('library').onclick=()=>library();$('train').onclick=()=>free?setup():catalog();$('free').onclick=()=>{if(!free)freestyle()};
+$('catalog').onclick=()=>free?library():catalog();$('library').onclick=()=>library();$('train').onclick=()=>{document.body.classList.remove('contactMode');$('train').classList.add('active');$('free').classList.remove('active');$('contact').classList.remove('active');free?setup():catalog()};$('free').onclick=()=>{document.body.classList.remove('contactMode');$('train').classList.remove('active');$('free').classList.add('active');$('contact').classList.remove('active');if(!free)freestyle()};$('contact').onclick=()=>{document.body.classList.add('contactMode');$('train').classList.remove('active');$('free').classList.remove('active');$('contact').classList.add('active')};
 $('help').onclick=help;$('notes').onclick=notes;$('stop').onclick=stopAll;$('again').onclick=()=>free?freestyle(true):setup();
 let tapGuard=-Infinity;
 $('action').addEventListener('pointerdown',e=>{
