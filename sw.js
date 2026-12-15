@@ -1,7 +1,7 @@
 'use strict';
 const base=self.registration.scope;
 const cachePrefix='greencorner-beat:'+base+':';
-const cacheName=cachePrefix+'version-v5-3-20261216-refresh-6';
+const cacheName=cachePrefix+'version-v5-4-20261216-refresh-7';
 const files=["index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","maskable.png"].map(path=>new URL(path,base).href);
 const indexUrl=new URL('index.html',base).href;
 const requests=files.map(url=>new Request(url,{cache:'reload',credentials:'omit'}));
