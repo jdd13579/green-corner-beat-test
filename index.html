@@ -149,8 +149,8 @@ audio{width:100%}
  #lesson{display:flex;flex-direction:column;gap:9px;padding:10px 13px 12px}
  .copy{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 9px}
  .copy .row{display:contents}#catalog{height:28px;font-size:11px;gap:4px;padding:0 7px;grid-column:1;grid-row:1}
- #catalog svg{width:13px}#catalog .list{display:none}#notes{font-size:0;gap:0;position:absolute;right:-4px;top:-4px;width:36px;height:36px;padding:0}#notes svg{width:19px;height:19px}
- #title{font-size:clamp(16px,4.6vw,21px);line-height:1.28;margin:0 25px 0 0;grid-column:2;grid-row:1}
+ #catalog svg{width:13px}#catalog .list{display:none}#notes{font-size:11px;gap:4px;position:absolute;right:-4px;top:-4px;width:auto;min-width:82px;height:36px;padding:0 5px}#notes svg{width:17px;height:17px}
+ #title{font-size:clamp(16px,4.6vw,21px);line-height:1.28;margin:0 92px 0 0;grid-column:2;grid-row:1}
  #instruction{grid-column:1/-1;font-size:14px;line-height:1.4}
  #exercise{justify-content:space-between;gap:6px;min-height:45px}
  #goal{min-width:0;flex:1}.targets{gap:8px}.target{width:26px;height:26px;font-size:13px}
@@ -389,7 +389,7 @@ audio{width:100%}
   .copy { display:grid; grid-template-columns:auto 1fr; gap:clamp(1.44px, 0.2193vw, 2px) clamp(5.04px, 0.7675vw, 7px); }
   .copy .row { display:contents; }
   #catalog { height:clamp(14.4px, 2.193vw, 20px); padding-inline:clamp(3.6px, 0.5482vw, 5px); font-size:clamp(6.48px, 0.9868vw, 9px); }
-  #notes { height:clamp(15.84px, 2.4123vw, 22px); width:clamp(18.72px, 2.8509vw, 26px); }
+  #notes { height:clamp(15.84px, 2.4123vw, 22px); width:auto; min-width:clamp(70px, 8.8vw, 82px); padding:0 clamp(2.88px, 0.4386vw, 4px); gap:clamp(2.88px, 0.4386vw, 4px); font-size:clamp(8px, 1.05vw, 10px); }
   #notes svg { width:clamp(10.8px, 1.6447vw, 15px); }
   #title { font-size:clamp(9.36px, 1.4254vw, 13px); margin:0 clamp(18px, 2.7412vw, 25px) 0 0; }
   #instruction { font-size:clamp(7.92px, 1.2061vw, 11px); line-height:1.2; }
