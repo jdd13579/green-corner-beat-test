@@ -352,64 +352,64 @@ audio{width:100%}
 }
 /* iPhone landscape: reuse the original large-screen dual-deck structure.
    Only the compact header/lesson and control sizing are adapted to phone height. */
-@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
-  :root { --bar: clamp(30px, 9dvh, 40px); --pad: 8px; --space: 5px; -webkit-text-size-adjust: 100%; }
+@media (max-width: clamp(792px, 120.614vw, 1100px)) and (max-height: clamp(360px, 54.8246vw, 500px)) and (orientation: landscape) {
+  :root { --bar: clamp(clamp(21.6px, 3.2895vw, 30px), 9dvh, clamp(28.8px, 4.386vw, 40px)); --pad: clamp(5.76px, 0.8772vw, 8px); --space: clamp(3.6px, 0.5482vw, 5px); -webkit-text-size-adjust: 100%; }
   html, body { min-height: 100%; }
   body {
     overflow: hidden;
-    padding: env(safe-area-inset-top) max(5px, env(safe-area-inset-right))
-      max(4px, env(safe-area-inset-bottom)) max(5px, env(safe-area-inset-left));
+    padding: env(safe-area-inset-top) max(clamp(3.6px, 0.5482vw, 5px), env(safe-area-inset-right))
+      max(clamp(2.88px, 0.4386vw, 4px), env(safe-area-inset-bottom)) max(clamp(3.6px, 0.5482vw, 5px), env(safe-area-inset-left));
   }
   .wrap { width: 100%; max-width: none; }
-  .mast { display:flex; height:var(--bar); padding:0 5px; gap:5px; }
-  .identity { gap:5px; }
-  .identity p { font-size:8px; line-height:1; margin-top:2px; }
-  h1 { font-size:16px; letter-spacing:-.7px; }
-  .logo { width:25px; height:26px; }
-  nav { padding:2px; }
-  nav button { height:calc(var(--bar) - 6px); padding-inline:10px; font-size:11px; }
-  .master button { height:var(--bar); width:30px; }
-  #help svg { width:18px; }
-  #volume { height:24px; width:58px; }
+  .mast { display:flex; height:var(--bar); padding:0 clamp(3.6px, 0.5482vw, 5px); gap:clamp(3.6px, 0.5482vw, 5px); }
+  .identity { gap:clamp(3.6px, 0.5482vw, 5px); }
+  .identity p { font-size:clamp(5.76px, 0.8772vw, 8px); line-height:1; margin-top:clamp(1.44px, 0.2193vw, 2px); }
+  h1 { font-size:clamp(11.52px, 1.7544vw, 16px); letter-spacing:-.clamp(5.04px, 0.7675vw, 7px); }
+  .logo { width:clamp(18px, 2.7412vw, 25px); height:clamp(18.72px, 2.8509vw, 26px); }
+  nav { padding:clamp(1.44px, 0.2193vw, 2px); }
+  nav button { height:calc(var(--bar) - clamp(4.32px, 0.6579vw, 6px)); padding-inline:clamp(7.2px, 1.0965vw, 10px); font-size:clamp(7.92px, 1.2061vw, 11px); }
+  .master button { height:var(--bar); width:clamp(21.6px, 3.2895vw, 30px); }
+  #help svg { width:clamp(12.96px, 1.9737vw, 18px); }
+  #volume { height:clamp(17.28px, 2.6316vw, 24px); width:clamp(41.76px, 6.3596vw, 58px); }
 
   main.wrap {
     display:flex;
     flex-direction:column;
-    height:calc(100dvh - var(--bar) - env(safe-area-inset-top) - max(4px,env(safe-area-inset-bottom)));
+    height:calc(100dvh - var(--bar) - env(safe-area-inset-top) - max(clamp(2.88px, 0.4386vw, 4px),env(safe-area-inset-bottom)));
     min-height:0;
-    border-radius:10px;
+    border-radius:clamp(7.2px, 1.0965vw, 10px);
   }
   #lesson, .session #lesson {
     display:grid;
     grid-template-columns:minmax(0,1fr) auto;
     align-items:center;
-    gap:6px;
-    padding:3px 8px 4px;
+    gap:clamp(4.32px, 0.6579vw, 6px);
+    padding:clamp(2.16px, 0.3289vw, 3px) clamp(5.76px, 0.8772vw, 8px) clamp(2.88px, 0.4386vw, 4px);
   }
-  .copy { display:grid; grid-template-columns:auto 1fr; gap:2px 7px; }
+  .copy { display:grid; grid-template-columns:auto 1fr; gap:clamp(1.44px, 0.2193vw, 2px) clamp(5.04px, 0.7675vw, 7px); }
   .copy .row { display:contents; }
-  #catalog { height:20px; padding-inline:5px; font-size:9px; }
-  #notes { height:22px; width:26px; }
-  #notes svg { width:15px; }
-  #title { font-size:13px; margin:0 25px 0 0; }
-  #instruction { font-size:11px; line-height:1.2; }
-  #exercise, .session #exercise { min-height:0; gap:7px; }
+  #catalog { height:clamp(14.4px, 2.193vw, 20px); padding-inline:clamp(3.6px, 0.5482vw, 5px); font-size:clamp(6.48px, 0.9868vw, 9px); }
+  #notes { height:clamp(15.84px, 2.4123vw, 22px); width:clamp(18.72px, 2.8509vw, 26px); }
+  #notes svg { width:clamp(10.8px, 1.6447vw, 15px); }
+  #title { font-size:clamp(9.36px, 1.4254vw, 13px); margin:0 clamp(18px, 2.7412vw, 25px) 0 0; }
+  #instruction { font-size:clamp(7.92px, 1.2061vw, 11px); line-height:1.2; }
+  #exercise, .session #exercise { min-height:0; gap:clamp(5.04px, 0.7675vw, 7px); }
   #action, .session #action {
-    flex:none; min-width:0; height:27px; padding:0 8px;
-    font-size:11px; border-radius:6px;
+    flex:none; min-width:0; height:clamp(19.44px, 2.9605vw, 27px); padding:0 clamp(5.76px, 0.8772vw, 8px);
+    font-size:clamp(7.92px, 1.2061vw, 11px); border-radius:clamp(4.32px, 0.6579vw, 6px);
   }
-  #action svg { width:14px; }
-  #goal { min-width:84px; }
-  .targets { gap:3px; }
-  .target { width:18px; height:18px; font-size:10px; }
-  .readout, .session #targets { font-size:12px; }
-  #feedback { font-size:10px; margin:0; min-height:0; line-height:1.1; }
+  #action svg { width:clamp(10.08px, 1.5351vw, 14px); }
+  #goal { min-width:clamp(60.48px, 9.2105vw, 84px); }
+  .targets { gap:clamp(2.16px, 0.3289vw, 3px); }
+  .target { width:clamp(12.96px, 1.9737vw, 18px); height:clamp(12.96px, 1.9737vw, 18px); font-size:clamp(7.2px, 1.0965vw, 10px); }
+  .readout, .session #targets { font-size:clamp(8.64px, 1.3158vw, 12px); }
+  #feedback { font-size:clamp(7.2px, 1.0965vw, 10px); margin:0; min-height:0; line-height:1.1; }
   .session .copy { display:none; }
   .session #lesson { grid-template-columns:1fr; }
   .session #goal { justify-content:flex-end; }
-  .lane .wave { height:clamp(15px,4.5dvh,23px); }
-  .lane:before { left:4px; width:13px; font-size:9px; line-height:13px; }
-  #toast { bottom:max(3px,env(safe-area-inset-bottom)); font-size:11px; padding:4px 8px; }
+  .lane .wave { height:clamp(clamp(10.8px, 1.6447vw, 15px),4.5dvh,clamp(16.56px, 2.5219vw, 23px)); }
+  .lane:before { left:clamp(2.88px, 0.4386vw, 4px); width:clamp(9.36px, 1.4254vw, 13px); font-size:clamp(6.48px, 0.9868vw, 9px); line-height:clamp(9.36px, 1.4254vw, 13px); }
+  #toast { bottom:max(clamp(2.16px, 0.3289vw, 3px),env(safe-area-inset-bottom)); font-size:clamp(7.92px, 1.2061vw, 11px); padding:clamp(2.88px, 0.4386vw, 4px) clamp(5.76px, 0.8772vw, 8px); }
 
   /* Keep the original desktop three-column station and its control hierarchy. */
   #station {
@@ -418,7 +418,7 @@ audio{width:100%}
     grid-template-columns:minmax(0,1fr) 25% minmax(0,1fr);
     grid-template-rows:minmax(0,1fr);
   }
-  #A { grid-column:1; grid-row:1; border-right:1px solid #c4c9ba; }
+  #A { grid-column:1; grid-row:1; border-right:clamp(0.72px, 0.1096vw, 1px) solid #c4c9ba; }
   #mixer { grid-column:2; grid-row:1; }
   #B { grid-column:3; grid-row:1; }
   .deck {
@@ -426,18 +426,18 @@ audio{width:100%}
     flex-direction:column;
     min-width:0;
     min-height:0;
-    gap:clamp(3px,1dvh,6px);
-    padding:5px 6px;
+    gap:clamp(clamp(2.16px, 0.3289vw, 3px),1dvh,clamp(4.32px, 0.6579vw, 6px));
+    padding:clamp(3.6px, 0.5482vw, 5px) clamp(4.32px, 0.6579vw, 6px);
   }
-  .deckHead { display:flex; gap:5px; min-width:0; }
-  .deckHead .letter { width:21px; height:21px; font-size:13px; }
-  .track b { font-size:12px; }
-  .track svg { width:10px; }
-  .song small { display:block; font-size:9px; margin-top:1px; }
-  .tempo { flex-direction:column; align-items:flex-end; gap:1px; font-size:12px; }
-  .tempo small { font-size:8px; }
-  .wave { height:clamp(20px,5dvh,27px); }
-  .barline { min-height:0; font-size:9px; padding:1px 4px; }
+  .deckHead { display:flex; gap:clamp(3.6px, 0.5482vw, 5px); min-width:0; }
+  .deckHead .letter { width:clamp(15.12px, 2.3026vw, 21px); height:clamp(15.12px, 2.3026vw, 21px); font-size:clamp(9.36px, 1.4254vw, 13px); }
+  .track b { font-size:clamp(8.64px, 1.3158vw, 12px); }
+  .track svg { width:clamp(7.2px, 1.0965vw, 10px); }
+  .song small { display:block; font-size:clamp(6.48px, 0.9868vw, 9px); margin-top:clamp(0.72px, 0.1096vw, 1px); }
+  .tempo { flex-direction:column; align-items:flex-end; gap:clamp(0.72px, 0.1096vw, 1px); font-size:clamp(8.64px, 1.3158vw, 12px); }
+  .tempo small { font-size:clamp(5.76px, 0.8772vw, 8px); }
+  .wave { height:clamp(clamp(14.4px, 2.193vw, 20px),5dvh,clamp(19.44px, 2.9605vw, 27px)); }
+  .barline { min-height:0; font-size:clamp(6.48px, 0.9868vw, 9px); padding:clamp(0.72px, 0.1096vw, 1px) clamp(2.88px, 0.4386vw, 4px); }
   .hardware {
      display:grid;
      grid-template-columns:17% minmax(0,1fr) 16%;
@@ -447,38 +447,38 @@ audio{width:100%}
      margin:0;
      gap:0;
    }
-  .side { display:flex; flex-direction:column; align-items:stretch; width:100%; gap:5px; }
-  .side .strip { display:flex; flex-direction:column; align-items:stretch; width:100%; gap:3px; }
+  .side { display:flex; flex-direction:column; align-items:stretch; width:100%; gap:clamp(3.6px, 0.5482vw, 5px); }
+  .side .strip { display:flex; flex-direction:column; align-items:stretch; width:100%; gap:clamp(2.16px, 0.3289vw, 3px); }
   .side .strip > small {
     display:block;
     width:100%;
     text-align:center;
-    font:700 8px/1 var(--mono);
+    font:700 clamp(5.76px, 0.8772vw, 8px)/1 var(--mono);
     letter-spacing:.08em;
     color:#40513c;
     white-space:nowrap;
   }
-  .side button { height:clamp(23px,6dvh,30px); font-size:10px; }
-  .fxbox button { font-size:9px; }
-  .pitch { display:flex; align-self:stretch; width:100%; min-height:0; gap:3px; transform:translateY(14px); }
-  .pitch small { font-size:8px; }
-  .pitchRail { display:block; flex:0 1 auto; width:74%; height:auto; min-height:82px; margin-inline:auto; }
-  .pitchRail:before { display:block; inset:6px 20%; }
+  .side button { height:clamp(clamp(16.56px, 2.5219vw, 23px),6dvh,clamp(21.6px, 3.2895vw, 30px)); font-size:clamp(7.2px, 1.0965vw, 10px); }
+  .fxbox button { font-size:clamp(6.48px, 0.9868vw, 9px); }
+  .pitch { display:flex; align-self:stretch; width:100%; min-height:0; gap:clamp(2.16px, 0.3289vw, 3px); transform:translateY(clamp(10.08px, 1.5351vw, 14px)); }
+  .pitch small { font-size:clamp(5.76px, 0.8772vw, 8px); }
+  .pitchRail { display:block; flex:0 1 auto; width:74%; height:auto; min-height:clamp(59.04px, 8.9912vw, 82px); margin-inline:auto; }
+  .pitchRail:before { display:block; inset:clamp(4.32px, 0.6579vw, 6px) 20%; }
   .pitchRail i { display:block; }
-  .pitchRail:after { content:''; position:absolute; left:50%; top:6px; bottom:6px; width:5px; height:auto; transform:translateX(-50%); }
-  .pitch output { font-size:9px; }
-  .bump { display:flex; gap:1px; }
-  .pitchRail i { width:72%; max-width:48px; height:19px; border-radius:5px; }
-  .bump button { width:17px; height:20px; padding:0; font-size:11px; }
-  .platter { justify-self:center; width:min(100%,34dvh,170px); }
-  .transport { display:flex; gap:4px; }
+  .pitchRail:after { content:''; position:absolute; left:50%; top:clamp(4.32px, 0.6579vw, 6px); bottom:clamp(4.32px, 0.6579vw, 6px); width:clamp(3.6px, 0.5482vw, 5px); height:auto; transform:translateX(-50%); }
+  .pitch output { font-size:clamp(6.48px, 0.9868vw, 9px); }
+  .bump { display:flex; gap:clamp(0.72px, 0.1096vw, 1px); }
+  .pitchRail i { width:72%; max-width:clamp(34.56px, 5.2632vw, 48px); height:clamp(13.68px, 2.0833vw, 19px); border-radius:clamp(3.6px, 0.5482vw, 5px); }
+  .bump button { width:clamp(12.24px, 1.864vw, 17px); height:clamp(14.4px, 2.193vw, 20px); padding:0; font-size:clamp(7.92px, 1.2061vw, 11px); }
+  .platter { justify-self:center; width:min(100%,34dvh,clamp(122.4px, 18.6404vw, 170px)); }
+  .transport { display:flex; gap:clamp(2.88px, 0.4386vw, 4px); }
   .transport button, .transport .play, .transport .listen {
-    height:clamp(22px,6dvh,30px);
+    height:clamp(clamp(15.84px, 2.4123vw, 22px),6dvh,clamp(21.6px, 3.2895vw, 30px));
     min-width:0;
-    padding:0 3px;
-    font-size:9px;
+    padding:0 clamp(2.16px, 0.3289vw, 3px);
+    font-size:clamp(6.48px, 0.9868vw, 9px);
   }
-  .play svg { width:13px; height:13px; }
+  .play svg { width:clamp(9.36px, 1.4254vw, 13px); height:clamp(9.36px, 1.4254vw, 13px); }
 
   /* Compact the desktop mixer without turning it into the mobile tab layout. */
   #mixer {
@@ -486,14 +486,14 @@ audio{width:100%}
     flex-direction:column;
     min-width:0;
     min-height:0;
-    gap:4px;
-    padding:5px;
+    gap:clamp(2.88px, 0.4386vw, 4px);
+    padding:clamp(3.6px, 0.5482vw, 5px);
     overflow:hidden;
-    border-inline:1px solid #b7bfaf;
+    border-inline:clamp(0.72px, 0.1096vw, 1px) solid #b7bfaf;
   }
-  .mixhead { display:flex; font-size:10px; }
+  .mixhead { display:flex; font-size:clamp(7.2px, 1.0965vw, 10px); }
   .mixbottom { display:flex; }
-  .mixbottom button { height:22px; font-size:9px; }
+  .mixbottom button { height:clamp(15.84px, 2.4123vw, 22px); font-size:clamp(6.48px, 0.9868vw, 9px); }
   #equalizer {
     display:grid;
     flex:1 1 auto;
@@ -501,35 +501,35 @@ audio{width:100%}
     min-width:0;
     grid-template-columns:13% minmax(0,1fr) 9% minmax(0,1fr) 13%;
     align-items:stretch;
-    gap:3px;
+    gap:clamp(2.16px, 0.3289vw, 3px);
   }
-  .eqcol { display:flex; width:auto; min-width:0; gap:2px; }
-  .knob { width:clamp(25px,7dvh,34px); }
-  .cap { inset:4px; }
-  .dialwrap small { font-size:8px; margin-top:0; }
+  .eqcol { display:flex; width:auto; min-width:0; gap:clamp(1.44px, 0.2193vw, 2px); }
+  .knob { width:clamp(clamp(18px, 2.7412vw, 25px),7dvh,clamp(24.48px, 3.7281vw, 34px)); }
+  .cap { inset:clamp(2.88px, 0.4386vw, 4px); }
+  .dialwrap small { font-size:clamp(5.76px, 0.8772vw, 8px); margin-top:0; }
   #levels {
     display:flex;
     flex:0 0 auto;
     min-height:0;
-    gap:3px;
+    gap:clamp(2.16px, 0.3289vw, 3px);
     padding:0;
     justify-content:center;
   }
-  .fader { display:flex; width:auto; min-width:0; min-height:0; gap:2px; }
-  .fader b { font-size:10px; }
-  .fader output { font-size:8px; }
+  .fader { display:flex; width:auto; min-width:0; min-height:0; gap:clamp(1.44px, 0.2193vw, 2px); }
+  .fader b { font-size:clamp(7.2px, 1.0965vw, 10px); }
+  .fader output { font-size:clamp(5.76px, 0.8772vw, 8px); }
   .rail { min-height:0; }
-  .handle { height:19px; top:var(--thumb-top,19px); }
-  #vu { display:flex; gap:3px; height:100%; min-height:0; justify-content:center; }
-  #vu small { font-size:8px; }
-  .meter { min-height:0; height:100%; gap:2px; align-items:stretch; }
-  .led { width:5px; }
+  .handle { height:clamp(13.68px, 2.0833vw, 19px); top:var(--thumb-top,clamp(13.68px, 2.0833vw, 19px)); }
+  #vu { display:flex; gap:clamp(2.16px, 0.3289vw, 3px); height:100%; min-height:0; justify-content:center; }
+  #vu small { font-size:clamp(5.76px, 0.8772vw, 8px); }
+  .meter { min-height:0; height:100%; gap:clamp(1.44px, 0.2193vw, 2px); align-items:stretch; }
+  .led { width:clamp(3.6px, 0.5482vw, 5px); }
   .db { display:none; }
   #bank { display:none; }
 
-  footer { flex:0 0 auto; min-height:0; padding:2px 7px; gap:3px; }
-  footer button { height:clamp(23px,6.5dvh,30px); padding:0 4px; font-size:10px; }
-  footer button svg { width:13px; }
+  footer { flex:0 0 auto; min-height:0; padding:clamp(1.44px, 0.2193vw, 2px) clamp(5.04px, 0.7675vw, 7px); gap:clamp(2.16px, 0.3289vw, 3px); }
+  footer button { height:clamp(clamp(16.56px, 2.5219vw, 23px),6.5dvh,clamp(21.6px, 3.2895vw, 30px)); padding:0 clamp(2.88px, 0.4386vw, 4px); font-size:clamp(7.2px, 1.0965vw, 10px); }
+  footer button svg { width:clamp(9.36px, 1.4254vw, 13px); }
   .signature { display:none; }
 }
 
