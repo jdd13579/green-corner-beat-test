@@ -1673,11 +1673,8 @@ Promise.all([prepare(tracks[0]),prepare(tracks[1])]).then(()=>{
   const isSafari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua);
   const standalone=navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
   if(!isIOS||!isSafari||standalone)return;
-  let dismissed=false;
-  try{dismissed=localStorage.getItem('gc-install-hint-dismissed-v1')==='1'}catch{}
-  if(dismissed)return;
   const hint=document.getElementById('installHint');
-  const close=()=>{hint.hidden=true;try{localStorage.setItem('gc-install-hint-dismissed-v1','1')}catch{}};
+  const close=()=>{hint.hidden=true};
   document.getElementById('dismissInstallHint').addEventListener('click',close);
   hint.hidden=false;
 })();
