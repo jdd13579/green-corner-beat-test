@@ -38,7 +38,7 @@ nav{background:#0a6e1f8f;padding:4px;border-radius:50px;gap:1px}
 nav button{font-size:15px;color:var(--paper);padding-inline:21px;border-radius:50px}
 nav .active{color:var(--a);background:var(--paper);box-shadow:0 1px 3px #08190622}
 /* Contact page follows the GreenCorner paper-and-green visual system. */
-#contactPanel{padding:clamp(22px,4vw,54px) clamp(16px,4vw,58px);background:linear-gradient(180deg,#fffdf3,#f2f2e5);color:var(--ink)}
+#contactPanel{display:none;padding:clamp(22px,4vw,54px) clamp(16px,4vw,58px);background:linear-gradient(180deg,#fffdf3,#f2f2e5);color:var(--ink)}
 .contactIntro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:clamp(20px,3vw,34px);padding-bottom:18px;border-bottom:1px solid var(--line)}
 .contactEyebrow{font:700 11px/1.4 var(--mono);letter-spacing:.16em;color:var(--green);text-transform:uppercase}
 .contactIntro h2{font-size:clamp(27px,4vw,42px);line-height:1.08;letter-spacing:-.055em;margin:7px 0 0;font-weight:820}
@@ -592,7 +592,7 @@ audio{width:100%}
 </symbol></defs></svg>
 <div id="paper"></div>
 <header class="spread wrap mast">
-<div class="identity row"><svg class="logo"><use href="#gc"/></svg><div><h1>GreenCorner Beat</h1><p>Made by Superwari0 &amp; YaoDK <span id="version">v5.1</span></p></div></div>
+<div class="identity row"><svg class="logo"><use href="#gc"/></svg><div><h1>GreenCorner Beat</h1><p>Made by Superwari0 &amp; YaoDK <span id="version">v5.2</span></p></div></div>
 <nav aria-label="模式"><button id="train" class="active"><i data-i="school"></i>课程训练</button><button id="free"><i data-i="mix"></i>自由混音</button><button id="contact"><i data-i="headphone"></i>联系我们</button></nav>
 <div class="row master"><button id="mute" aria-label="静音开关"><i data-i="volume"></i></button><input id="volume" type="range" aria-label="监听音量" value="60" min="0" max="100"><button id="help" aria-label="操作指南"><i data-i="help"></i></button></div>
 </header>
@@ -630,7 +630,7 @@ audio{width:100%}
 <button id="again" aria-label="重置"></button><button id="stop" aria-label="全部停止"><i data-i="stop"></i><span>全部停止</span></button>
 </footer>
 
-<section id="contactPanel" hidden aria-label="联系我们">
+<section id="contactPanel" aria-label="联系我们">
  <div class="contactIntro">
   <div><div class="contactEyebrow">GREEN CORNER · CONTACT</div><h2>联系我们</h2></div>
   <div class="contactMark">Music · People · City</div>
